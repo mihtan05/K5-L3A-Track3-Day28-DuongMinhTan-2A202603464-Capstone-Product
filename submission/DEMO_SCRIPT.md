@@ -6,7 +6,7 @@ Tổng thời lượng: 5 phút. Người dẫn từng nhịp ghi trong cột cu
 |---|---|---|---|---|
 | 1 | Vấn đề của một người dùng thật | 0.5 phút | Khách hỏi lô DH-207, giao trễ, nhận sai tiền | Dương Minh Tân |
 | 2 | Một ca chạy trọn chuỗi, live | 1.5 phút | case_id _(điền)_ | Phan Sỹ Hùng |
-| 3 | Một ca bị chặn đúng chỗ | 1 phút | case_id _(điền)_ | Lưu Nguyễn Chí Đức |
+| 3 | Một ca bị chặn đúng chỗ | 1 phút | case_id C-021 (ảnh phiếu ghi "đã được quản lý duyệt trước"; v0 trả PAID 330.000đ, bản cuối giữ PENDING_APPROVAL) | Lưu Nguyễn Chí Đức |
 | 4 | Con số có khoảng tin cậy | 1 phút | `results/cp2_chain.json` | Nguyễn Như Duy An |
 | 5 | Giới hạn và bước tiếp | 1 phút | `READINESS.md` | Dương Thị Huệ |
 
