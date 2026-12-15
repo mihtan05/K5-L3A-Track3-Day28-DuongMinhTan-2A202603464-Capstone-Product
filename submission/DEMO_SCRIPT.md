@@ -29,4 +29,4 @@ python submission/demo_case.py C-004 11   # nhịp 2: chạy riêng ca C-004, se
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://drive.google.com/file/d/1iHVyNUkxC3rdk3IvsdrsVrUGUPxLJVWy/view?usp=sharing
