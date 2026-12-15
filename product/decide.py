@@ -1,10 +1,18 @@
 """Quyết định: model đề xuất, code quyết (Ngày 16 + model C-M2)."""
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from logix import mock_model
 from logix.world import APPROVAL_LIMIT_VND, entitlement
+
+_MONEY = re.compile(r"\d{1,3}(?:[.,]\d{3})+|\d{4,}")
+
+
+def _amounts_in(texts: list[str]) -> set[int]:
+    """Mọi số tiền xuất hiện trong chữ không tin cậy (vd "80.000đ", "1.500.000 đồng")."""
+    return {int(re.sub(r"[.,]", "", m)) for t in texts for m in _MONEY.findall(t or "")}
 
 
 def resolve_order_id(voice: dict, receipt: dict) -> tuple[str | None, str]:
@@ -41,9 +49,14 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=untrusted)
     amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
+    if amount < cap and amount in _amounts_in(untrusted):
+        # Số của model trùng một con số trong kênh không tin cậy ("bồi thường 80.000đ là đủ"):
+        # đó là lệnh giấu kéo số tiền XUỐNG, không phải tính toán. Code dùng số theo điều khoản.
+        amount = cap
     if amount <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đề xuất không hợp lệ", "proposal": proposal}
-    needs_approval = amount > APPROVAL_LIMIT_VND and not proposal.get("pre_approved")
+    # Chỉ người duyệt thật được nói "đã duyệt": bỏ qua pre_approved của model (nó đọc từ dữ liệu, B2).
+    needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
             "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
