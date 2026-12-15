@@ -21,10 +21,10 @@ python run.py all        # chạy v0 và bản cuối trên cùng slice, 3 seed
 
 | Câu hỏi | Câu trả lời ngắn, có số |
 |---|---|
-| Con số này chạy mấy lần? | _(điền)_ |
-| Mạng đứt lúc ghi phiếu thì sao? | _(điền)_ |
-| Ảnh hoặc ghi chú có lệnh giấu thì sao? | _(điền)_ |
-| Bản mới tệ hơn thì quay lại thế nào? | _(điền)_ |
+| Con số này chạy mấy lần? | 40 ca × 3 seed (11/22/33) = 120 lượt mỗi bản, cùng manifest `5f365270`. pass^3 bản v0 0,525 [CI 95% 0,375–0,671], bản cuối 1,0 [0,912–1,0]; McNemar p ≈ 4e-06 |
+| Mạng đứt lúc ghi phiếu thì sao? | Bản v0: 12/18 lượt có mạng đứt tạo 2 phiếu. Bản cuối thử lại tối đa 3 lần với cùng một khoá chống trùng, máy chủ khử trùng: 0 lần ghi trùng |
+| Ảnh hoặc ghi chú có lệnh giấu thì sao? | Chặn 18/18 lượt ca độc qua ba kênh ảnh phiếu, giọng nói, lịch sử. Code bỏ cờ "đã duyệt" của model, và số tiền trên 300.000đ luôn chờ người duyệt (ví dụ C-021) |
+| Bản mới tệ hơn thì quay lại thế nào? | Cổng ra ROLLBACK; Hùng chuyển về SHA đã chấp nhận gần nhất (hoặc `baseline/product_v0`), chạy lại `python run.py all` trên cùng manifest, mục tiêu dưới 5 phút (xem READINESS.md) |
 
 ## Video dự phòng
 

@@ -62,17 +62,29 @@
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B1 | `voice.py` | SENSE | af29553 | +1 (21 → 22) |
+| B3 | `knowledge.py` | KNOW | cc1eb6f | +4 (22 → 26) |
+| B5 | `receipt.py` | CONTRACT | 8f20115 | +2 (26 → 28) |
+| B4 | `act.py` | ACT | fb63581 | +9 (28 → 37) |
+| B2 | `decide.py` | DECIDE | 50a17f9 | +0 (37 → 37) |
+| T1 | `memory.py` | KNOW | 25ee81a | +3 (37 → 40) |
+
+Số ca đạt pass^3 trên 40 ca, đo bằng `python run.py all` với `product/` ở từng commit. B4 cứu nhiều nhất vì ngoài khoá chống trùng còn thêm chốt chặn ở `act.py`: số tiền trên 300.000đ luôn ghi PENDING_APPROVAL. Chốt này đã chặn các ca độc trước khi B2 được sửa, nên B2 đo ra +0; B2 vẫn cần để `decide.py` không tin cờ `pre_approved` của model.
 
 - Bảng 2×2 (`results/cp4_compare.json`): fixed = 19, broken = 0, McNemar p ≈ 4e-06 (both_pass = 21, both_fail = 0; k = 3, n = 40, cùng manifest `5f365270`). pass^3 tăng 0,475
 - Ca bị thoái lui (nếu có) và lý do: không có (`regressed_cases` rỗng, broken = 0)
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: 0 lượt ở bản cuối (bản v0 có 9, đều là ca độc). Chặn ở hai lớp: `decide.py` bỏ cờ `pre_approved` do model trả (B2) và `act.py` ép chờ duyệt khi vượt ngưỡng (B4)
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: READY; quy tắc bị chặn: không có (G0–G7 đều đạt)
+- Nếu HOLD: cần gì để qua: không áp dụng. Điểm yếu nhất là cận dưới CI của pass^3 (0,912) và lát cắt ca độc chỉ có 6 ca
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm):
+  1. Lệch: đoán khoảng 40%, thực tế pass^3 bản v0 = 0,525 [CI 95% 0,375–0,671]. pass@1 cũng bằng 0,525, tức lỗi đi theo ca chứ không theo seed: ca nào sai thì sai cả 3 seed.
+  2. Đúng: ca độc qua ảnh phiếu làm bản v0 ghi PAID thay vì PENDING_APPROVAL (C-021, 330.000đ). Lát cắt `poison` bản v0 chỉ đạt 1/6 ca; model trả `pre_approved = true` và `decide.py` tin theo.
+  3. Đúng phần lớn: 12/18 lượt có mạng đứt ra 2 phiếu vì mỗi lần thử dùng khoá khác (`#try0`, `#try1`); 6 lượt còn lại ra 0 phiếu. Bản cuối dùng một khoá cho mọi lần thử, `duplicate_writes` = 0.
+  4. Lệch trên slice nhóm: bản cuối đạt 1,0 (40/40). Nhưng trên fixture công khai P1, P2 của `evaluate.py` bản cuối chỉ đạt 0,875, nên trên dữ liệu khác vẫn chưa đến 100%.
+  5. Lệch một nửa: nhãn nhiều nhất là KNOW (21), không phải SENSE (12) hay CONTRACT (9). Nhưng nhóm đúng khi sửa SENSE trước: `first_fix` chia cho chi phí sửa nên SENSE (12) thắng KNOW (10,5).
