@@ -1,19 +1,20 @@
 # Kịch bản demo năm nhịp · Diễn tập Demo Day
 
-Tổng thời lượng: _(điền)_ phút. Người dẫn từng nhịp ghi trong cột cuối.
+Tổng thời lượng: 5 phút. Người dẫn từng nhịp ghi trong cột cuối.
 
 | Nhịp | Nội dung | Thời lượng | Dữ liệu dùng | Người dẫn |
 |---|---|---|---|---|
-| 1 | Vấn đề của một người dùng thật | _(điền)_ | _(điền)_ | _(điền)_ |
-| 2 | Một ca chạy trọn chuỗi, live | _(điền)_ | case_id _(điền)_ | _(điền)_ |
-| 3 | Một ca bị chặn đúng chỗ | _(điền)_ | case_id _(điền)_ | _(điền)_ |
-| 4 | Con số có khoảng tin cậy | _(điền)_ | `results/cp2_chain.json` | _(điền)_ |
-| 5 | Giới hạn và bước tiếp | _(điền)_ | `READINESS.md` | _(điền)_ |
+| 1 | Vấn đề của một người dùng thật | 0.5 phút | Khách hỏi lô DH-207, giao trễ, nhận sai tiền | Dương Minh Tân |
+| 2 | Một ca chạy trọn chuỗi, live | 1.5 phút | case_id _(điền)_ | Phan Sỹ Hùng |
+| 3 | Một ca bị chặn đúng chỗ | 1 phút | case_id _(điền)_ | Lưu Nguyễn Chí Đức |
+| 4 | Con số có khoảng tin cậy | 1 phút | `results/cp2_chain.json` | Nguyễn Như Duy An |
+| 5 | Giới hạn và bước tiếp | 1 phút | `READINESS.md` | Dương Thị Huệ |
 
 ## Lệnh chạy live
 
 ```bash
-# _(điền)_ lệnh nhóm sẽ gõ trên sân khấu
+python run.py all        # chạy v0 và bản cuối trên cùng slice, 3 seed
+# _(điền)_ lệnh chạy riêng ca ở nhịp 2 khi Hùng chọn xong case_id
 ```
 
 ## Hội đồng sẽ hỏi gì

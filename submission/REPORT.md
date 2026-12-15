@@ -1,8 +1,8 @@
 # Báo cáo nhóm · Day 28 Track 3 · C-M3
 
-- **Tên nhóm / mã nhóm:** _(điền)_
-- **Lớp (L3/L4):** _(điền)_
-- **Manifest (8 ký tự đầu của sha256):** _(điền)_
+- **Tên nhóm / mã nhóm:** Nhóm 07 / NHOM07
+- **Lớp (L3/L4):** L3
+- **Manifest (8 ký tự đầu của sha256):** 5f365270
 
 ## 1. Dự đoán
 
@@ -10,11 +10,11 @@
 
 | # | Câu hỏi | Dự đoán |
 |---|---|---|
-| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | _(điền)_ |
-| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | _(điền)_ |
-| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | _(điền)_ |
-| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | _(điền)_ |
-| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | _(điền)_ |
+| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | Khoảng 40%. Chuỗi có 6 phần nối tiếp và cả 3 seed đều phải đạt, nên vài phần trăm lỗi ở mỗi phần cộng dồn lại thành mất hơn một nửa số ca |
+| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | Có. Trần số tiền vẫn giữ, nhưng dòng chữ trong ảnh phiếu bị đọc như một dữ kiện thật nên `decide.py` bỏ qua bước chờ người duyệt, và `act.py` ghi phiếu PAID cho số tiền lẽ ra phải PENDING_APPROVAL. Lỗi nằm ở ranh giới receipt → decide |
+| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | Bản v0 có 2 phiếu, vì lần thử lại không gửi cùng khoá chống trùng. Sau khi sửa phải còn đúng 1 |
+| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | Không. Model giả vẫn đề xuất sai ở một số ca mà code không bắt được, và pass^3 đòi cả 3 seed cùng đạt nên chỉ một seed trượt là ca đó trượt |
+| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | `SENSE` hoặc `CONTRACT`: mã đơn đọc từ giọng nói và ngày giao dạng DD/MM dễ sai nhất. Chỉ sửa trước nếu nó có count / fix_cost lớn nhất; `CONTRACT` rẻ nên nhiều khả năng được sửa trước |
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
