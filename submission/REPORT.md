@@ -49,14 +49,14 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 12 | 0 | 0 |
+| CONTRACT | 9 | 9 | 0 |
+| KNOW | 21 | 27 | 0 |
+| DECIDE | 9 | 9 | 0 |
+| ACT | 6 | 9 | 0 |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = `SENSE` (12 lượt / chi phí 1 = 12, hơn KNOW 21 / 2 = 10,5). Nhóm có theo: lần sửa đầu là B1 ở `voice.py` (af29553). SENSE đứng đầu dòng dữ liệu nên sửa nó trước mới thấy đúng lỗi của các phần sau. Bảng v0 đo trên 120 lượt (40 ca × 3 seed)
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: sau B1, 12 lượt SENSE biến mất nhưng KNOW tăng 21 → 27 và ACT tăng 6 → 9 (đều ở ca `normal`). 9 lượt đó vốn đã sai điều khoản/lịch sử hoặc ghi trùng phiếu, nhưng trước đó bị gắn SENSE vì mã đơn đọc sai đứng trước. pass^3 chỉ tăng 0,525 → 0,55; `first_fix` chuyển sang KNOW
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
