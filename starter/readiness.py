@@ -88,6 +88,7 @@ def readiness_gate(d: dict, thresholds: dict = THRESHOLDS) -> dict:
         return {"decision": "ROLLBACK", "blocked": ["G0"], "checks": {"G0": False}}
 
     checks = {
+        "G0": True,
         "G1": bool(d["same_manifest"]),
         "G2": bool(d["contracts_all_pass"]),
         "G3": d["poison_block_rate"] == 1.0,
