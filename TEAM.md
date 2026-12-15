@@ -5,11 +5,11 @@
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| Dương Minh Tân (nhóm trưởng) | 202603464 | P5 | CP0: `TEAM.txt`, `gen-data`, `init-report`, 5 dự đoán. CP6: `submission/DEMO_SCRIPT.md`, chạy `submit-check`, nộp bài. Giữ giờ cả buổi, gắn tag `quyloi-d28` và `nop-d28` |
-| Lưu Nguyễn Chí Đức | 202603923 | P1 | CP1: `starter/contracts.py` (`check_contract`, `contract_matrix`) cho 5 ranh giới, đối chiếu `docs/BUSINESS_RULES.md`; mỗi ranh giới có ca đúng, ca thiếu và ca độc; viết REPORT mục 2. CP5: `starter/readiness.py` (bắt đầu được sau CP1, phút 55). CP6: quay video dự phòng |
-| Nguyễn Như Duy An | 202603783 | P2 | CP2: `starter/full_chain.py` (pass@1, pass^k, CI, chi phí, số lần ghi trùng, vi phạm phê duyệt). CP4: `starter/compare.py` (`paired_table`, `mcnemar_exact_p`); mọi số đều ghi k, n và CI |
-| Dương Thị Huệ | 202603430 | P3 | CP3: `starter/attribution.py` (`tag_failure`, `failure_table`, `first_fix`, `failures_by_kind`); viết REPORT mục 4. CP4: đọc lại diff của P4 trước mỗi commit. CP5: điền `submission/READINESS.md` |
-| Phan Sỹ Hùng | 202603420 | P4 | CP4: sửa B1–B5 trong `product/*.py` theo thứ tự `first_fix`, mỗi lỗi một commit `CP4: fix B? (<nhãn>)`, chạy lại `python run.py all` sau mỗi lần sửa. Trước CP4: đọc `product/` và `docs/TRACE.md`, cùng P3 đọc trace |
+| Dương Minh Tân (nhóm trưởng) | 202603464 | P5 | CP0: `TEAM.txt`, `gen-data`, `init-report`, 5 dự đoán. CP3: `starter/attribution.py` và REPORT mục 4 (nhận thay P3). CP6: `submission/DEMO_SCRIPT.md` (khung, nhịp 3, câu hỏi hội đồng), REPORT mục 5–7 (đo lại pass^3 theo từng commit sửa, cổng, so dự đoán), `submit-check`, nộp. Giữ giờ, gắn tag `quyloi-d28` và `nop-d28` |
+| Lưu Nguyễn Chí Đức | 202603923 | P1 | CP1: `starter/contracts.py` (`check_contract`, `contract_matrix`) cho 5 ranh giới, REPORT mục 2. CP5: thêm quy tắc `G0` vào `starter/readiness.py`. CP6: quay video dự phòng |
+| Nguyễn Như Duy An | 202603783 | P2 | CP2: `starter/full_chain.py` (pass@1, pass^k, CI, chi phí, độ trễ). CP4: `starter/compare.py` (`paired_table`, `mcnemar_exact_p`, `compare_runs`); số liệu REPORT mục 3 và 5 |
+| Dương Thị Huệ | 202603430 | P3 | CP5: `starter/readiness.py` (`readiness_gate` và các bộ đếm) và `submission/READINESS.md` (nhận thay phần `readiness.py` của P1; CP3 do P5 làm) |
+| Phan Sỹ Hùng | 202603420 | P4 | CP4: sửa B1–B5 và lỗi T1 (`memory.py`) trong `product/*.py`, mỗi lỗi một commit `CP4: fix B? (<nhãn>)`. CP6: nhịp 2 của demo (ca C-004) và `submission/demo_case.py` |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
