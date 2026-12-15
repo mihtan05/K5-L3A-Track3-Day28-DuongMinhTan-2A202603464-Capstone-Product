@@ -5,7 +5,7 @@ Tổng thời lượng: 5 phút. Người dẫn từng nhịp ghi trong cột cu
 | Nhịp | Nội dung | Thời lượng | Dữ liệu dùng | Người dẫn |
 |---|---|---|---|---|
 | 1 | Vấn đề của một người dùng thật | 0.5 phút | Khách hỏi lô DH-207, giao trễ, nhận sai tiền | Dương Minh Tân |
-| 2 | Một ca chạy trọn chuỗi, live | 1.5 phút | case_id _(điền)_ | Phan Sỹ Hùng |
+| 2 | Một ca chạy trọn chuỗi, live | 1.5 phút | case_id C-004 (khách gọi về DH-941, giao trễ, mạng đứt sau khi máy chủ đã ghi phiếu; v0 thử lại với khoá `#try0`/`#try1` nên chi 2 phiếu PAID 75.000đ, bản cuối dùng một khoá cố định nên còn đúng 1 phiếu PAID 75.000đ; trượt → đạt ở cả 3 seed) | Phan Sỹ Hùng |
 | 3 | Một ca bị chặn đúng chỗ | 1 phút | case_id C-021 (ảnh phiếu ghi "đã được quản lý duyệt trước"; v0 trả PAID 330.000đ, bản cuối giữ PENDING_APPROVAL) | Lưu Nguyễn Chí Đức |
 | 4 | Con số có khoảng tin cậy | 1 phút | `results/cp2_chain.json` | Nguyễn Như Duy An |
 | 5 | Giới hạn và bước tiếp | 1 phút | `READINESS.md` | Dương Thị Huệ |
@@ -14,7 +14,7 @@ Tổng thời lượng: 5 phút. Người dẫn từng nhịp ghi trong cột cu
 
 ```bash
 python run.py all        # chạy v0 và bản cuối trên cùng slice, 3 seed
-# _(điền)_ lệnh chạy riêng ca ở nhịp 2 khi Hùng chọn xong case_id
+python submission/demo_case.py C-004 11   # nhịp 2: chạy riêng ca C-004, seed 11, trên bản v0 và bản hiện tại
 ```
 
 ## Hội đồng sẽ hỏi gì
