@@ -37,13 +37,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0,525 (63/120 lượt) | 1,0 (120/120 lượt) |
+| pass^3 [CI 95%] | 0,525 (21/40 ca) [0,375; 0,671] | 1,0 (40/40 ca) [0,912; 1,0] |
+| pass^3 ca đúng / thiếu / độc | 15/29 · 5/5 · 1/6 | 29/29 · 5/5 · 6/6 |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,60 (667,58 / 63) | 6,18 (741,02 / 120) |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1679 / 2440 | 1909 / 2452 |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: v0 đạt 0,525, cao hơn dự đoán 40%. Ở bản v0 pass@1 = pass^3 = 0,525: ca nào trượt thì trượt cả 3 seed, nên lỗi cộng dồn đến từ các lỗi cài sẵn lặp lại theo ca chứ không từ nhiễu giữa các seed. Ca độc chịu nặng nhất (1/6 đạt) vì phải qua đúng cả nhánh chờ duyệt; ca thiếu 5/5 vì chỉ cần hỏi lại. Mọi số trên k = 3 seed, n = 40 ca, 120 lượt; CI là Wilson 95%
 
 ## 4. Quy lỗi (CP3)
 
@@ -64,8 +64,8 @@
 |---|---|---|---|---|
 | B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = 19, broken = 0, McNemar p ≈ 4e-06 (both_pass = 21, both_fail = 0; k = 3, n = 40, cùng manifest `5f365270`). pass^3 tăng 0,475
+- Ca bị thoái lui (nếu có) và lý do: không có (`regressed_cases` rỗng, broken = 0)
 - Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
 
 ## 6. Cổng sẵn sàng (CP5)
